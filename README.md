@@ -1,6 +1,6 @@
 # Association K9RCNR — site officiel
 
-Site statique de l'Association K9RCNR (Recherches de Corps Non Retrouvés • Équipe Cynophile et d'Investigation), publié avec GitHub Pages.
+Site statique de l'Association K9RCNR (Recherches de Corps Non Retrouvés • Équipe Cynophile et d'Investigation), publié avec GitHub Pages sur https://k9rcnr.fr/.
 
 - `index.html` : page unique (Accueil, Missions, Recrutement, Dons & Mécénat, Contact)
 - `assets/css/styles.css` : thème compilé (Tailwind) ; `assets/css/extra.css` : compléments
