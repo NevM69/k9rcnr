@@ -62,6 +62,21 @@
     });
   });
 
+  /* ---------- Partage : copie du lien ---------- */
+  var copyBtn = $('#share-copy');
+  if (copyBtn) {
+    copyBtn.setAttribute('aria-live', 'polite');
+    copyBtn.addEventListener('click', function () {
+      var url = copyBtn.getAttribute('data-url');
+      var done = function () {
+        copyBtn.textContent = 'Lien copié';
+        setTimeout(function () { copyBtn.textContent = 'Copier le lien'; }, 2500);
+      };
+      var manual = function () { window.prompt('Copiez ce lien :', url); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, manual); else manual();
+    });
+  }
+
   /* ---------- Envoi des formulaires par messagerie ---------- */
   function feedback(el, ok, html) {
     if (!el) return;
@@ -215,7 +230,7 @@
       '<li><strong>Sécurité de l\'équipe</strong> : respect des consignes du chef de mission, port des équipements de protection, formation au secourisme.</li>' +
       '<li><strong>Usage de la carte de membre</strong> : strictement personnel, restituée en cas de départ ; elle ne confère aucune prérogative de puissance publique.</li></ul>'],
     rgpd: ['Confidentialité & RGPD',
-      '<h4>Données collectées</h4><p>Ce site ne dépose aucun cookie publicitaire ni traceur et n\'enregistre aucune donnée sur un serveur. Les formulaires préparent un e-mail dans votre propre messagerie : les informations ne sont transmises à l\'association que lorsque vous envoyez ce message.</p>' +
+      '<h4>Données collectées</h4><p>Ce site ne dépose aucun cookie publicitaire ni traceur et n\'enregistre aucune donnée sur un serveur. Les formulaires préparent un e-mail dans votre propre messagerie : les informations ne sont transmises à l\'association que lorsque vous envoyez ce message. Les boutons de partage sont de simples liens : aucun réseau social n\'est contacté tant que vous ne cliquez pas dessus.</p>' +
       '<h4>Finalités</h4><p>Traitement des demandes d\'appui des familles, liaison avec les autorités, gestion des adhésions, des dons (émission des reçus fiscaux) et des partenariats de mécénat.</p>' +
       '<h4>Conservation</h4><p>Les données sont conservées pendant la durée nécessaire au traitement de la demande, puis selon les obligations légales (notamment comptables et fiscales pour les dons).</p>' +
       '<h4>Vos droits</h4><p>Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d\'un droit d\'accès, de rectification, d\'effacement, de limitation et d\'opposition. Écrivez à <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>. Vous pouvez également saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>).</p>' +
