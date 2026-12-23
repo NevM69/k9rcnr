@@ -11,3 +11,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .legal-content a { color: rgb(143 29 33); text-decoration: underline; }
 .field-error { border-color: rgb(143 29 33) !important; background-color: rgb(254 242 242) !important; }
 @media (prefers-reduced-motion: reduce) { .animate-ping { animation: none; } html { scroll-behavior: auto; } }
+
+.lien-c { color: inherit; text-decoration: none; cursor: text; }

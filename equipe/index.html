@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://qtvnmgpscddlkuybdzph.supabase.co; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <title>K9RCNR</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Montserrat:wght@700;800;900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/equipe.css">
+</head>
+<body>
+    <noscript><p class="centre">Cette page nécessite JavaScript.</p></noscript>
+
+    <main id="vue-connexion" class="connexion" hidden>
+        <div class="carte">
+            <img src="../assets/img/logo-192.png" alt="Association K9RCNR" width="96" height="96">
+            <h1>Accès réservé</h1>
+            <form id="form-connexion">
+                <label for="c-identifiant">Identifiant</label>
+                <input id="c-identifiant" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+                <label for="c-mdp">Mot de passe</label>
+                <input id="c-mdp" type="password" autocomplete="current-password" required>
+                <p class="message" role="alert" hidden></p>
+                <button class="principal">Se connecter</button>
+            </form>
+            <a class="retour" href="../">Retour au site</a>
+        </div>
+    </main>
+
+    <main id="vue-activation" class="connexion" hidden>
+        <div class="carte">
+            <img src="../assets/img/logo-192.png" alt="Association K9RCNR" width="96" height="96">
+            <h1>Créer le compte administrateur</h1>
+            <p class="aide">Ce lien ne fonctionne qu'une fois. Vous créerez ensuite les comptes de l'équipe.</p>
+            <form id="form-activation">
+                <label for="a-nom">Nom affiché</label>
+                <input id="a-nom" autocomplete="name" maxlength="80" required>
+                <label for="a-identifiant">Identifiant</label>
+                <input id="a-identifiant" autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,31}" title="3 à 32 caractères : lettres sans accent, chiffres, point ou tiret" required>
+                <label for="a-mdp">Mot de passe (12 caractères minimum)</label>
+                <input id="a-mdp" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+                <label for="a-mdp2">Confirmer le mot de passe</label>
+                <input id="a-mdp2" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+                <p class="message" role="alert" hidden></p>
+                <button class="principal">Créer mon compte</button>
+            </form>
+        </div>
+    </main>
+
+    <div id="vue-espace" hidden>
+        <header>
+            <img src="../assets/img/logo-192.png" alt="" width="48" height="48">
+            <div class="titre"><strong>Espace équipe</strong><span id="qui"></span></div>
+            <button id="btn-compte" type="button">Mon mot de passe</button>
+            <button id="btn-membres" type="button" hidden>Comptes</button>
+            <button id="btn-sortir" type="button">Se déconnecter</button>
+        </header>
+        <main class="page">
+            <div class="barre">
+                <nav id="onglets" aria-label="Rubriques"></nav>
+                <button id="btn-ajouter" type="button" class="principal">Ajouter</button>
+            </div>
+            <label class="masque" for="recherche">Rechercher</label>
+            <input id="recherche" type="search" placeholder="Rechercher dans l'espace équipe">
+            <p id="etat" class="message" role="status" hidden></p>
+            <ul id="liste"></ul>
+        </main>
+    </div>
+
+    <dialog id="dlg-ajout" aria-labelledby="t-ajout">
+        <form id="form-ajout">
+            <h2 id="t-ajout">Ajouter un élément</h2>
+            <label for="r-categorie">Rubrique</label>
+            <select id="r-categorie"></select>
+            <label for="r-titre">Titre</label>
+            <input id="r-titre" maxlength="160" required>
+            <label for="r-description">Description (facultative)</label>
+            <textarea id="r-description" rows="3" maxlength="2000"></textarea>
+            <label for="r-url">Lien</label>
+            <input id="r-url" type="url" placeholder="https://" maxlength="2000">
+            <label for="r-fichier">Ou fichier (25 Mo maximum)</label>
+            <input id="r-fichier" type="file">
+            <p class="message" role="alert" hidden></p>
+            <div class="actions"><button type="button" data-fermer>Annuler</button><button class="principal">Enregistrer</button></div>
+        </form>
+    </dialog>
+
+    <dialog id="dlg-compte" aria-labelledby="t-compte">
+        <form id="form-compte">
+            <h2 id="t-compte">Changer mon mot de passe</h2>
+            <label for="m-mdp">Nouveau mot de passe (12 caractères minimum)</label>
+            <input id="m-mdp" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+            <label for="m-mdp2">Confirmer</label>
+            <input id="m-mdp2" type="password" autocomplete="new-password" minlength="12" maxlength="72" required>
+            <p class="message" role="alert" hidden></p>
+            <div class="actions"><button type="button" data-fermer>Annuler</button><button class="principal">Changer</button></div>
+        </form>
+    </dialog>
+
+    <dialog id="dlg-membres" aria-labelledby="t-membres">
+        <h2 id="t-membres">Comptes de l'équipe</h2>
+        <ul id="membres"></ul>
+        <form id="form-membre">
+            <h3>Nouveau compte</h3>
+            <label for="n-nom">Nom affiché</label>
+            <input id="n-nom" maxlength="80" autocomplete="off" required>
+            <label for="n-identifiant">Identifiant</label>
+            <input id="n-identifiant" autocomplete="off" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,31}" title="3 à 32 caractères : lettres sans accent, chiffres, point ou tiret" required>
+            <label for="n-role">Rôle</label>
+            <select id="n-role"><option value="membre">Membre</option><option value="admin">Administrateur</option></select>
+            <p class="aide">Un mot de passe provisoire est généré et affiché une seule fois.</p>
+            <p class="message" role="alert" hidden></p>
+            <div class="actions"><button type="button" data-fermer>Fermer</button><button class="principal">Créer le compte</button></div>
+        </form>
+    </dialog>
+
+    <script src="../assets/js/vendor/supabase-2.121.0.js"></script>
+    <script src="../assets/js/equipe.js"></script>
+</body>
+</html>
