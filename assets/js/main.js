@@ -58,8 +58,6 @@
   });
   $$('[data-open]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var role = btn.getAttribute('data-role'), sel = $('#app-role');
-      if (role !== null && sel) sel.selectedIndex = parseInt(role, 10);
       openModal(btn.getAttribute('data-open'));
     });
   });
@@ -110,12 +108,14 @@
   if (memberForm) memberForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var fb = $('#member-feedback');
-    if (!validate(memberForm)) { feedback(fb, false, 'Merci de compléter tous les champs obligatoires (*).'); return; }
-    sendMail('[K9RCNR] Candidature Membre Actif — ' + val('app-role'), [
+    if (!validate(memberForm)) { feedback(fb, false, 'Merci de compléter tous les champs obligatoires (*) et d\'accepter le traitement RGPD.'); return; }
+    sendMail('[K9RCNR] Demande d\'adhésion de soutien — ' + val('app-firstname') + ' ' + val('app-lastname'), [
       'Nom : ' + val('app-lastname'), 'Prénom : ' + val('app-firstname'),
-      'Département / région : ' + val('app-region'), 'Contact : ' + val('app-contact'),
-      'Pôle souhaité : ' + val('app-role'), 'Compétences / qualifications : ' + val('app-skills'),
-      '', 'Motivations & disponibilités :', val('app-motivation')
+      'Département / région : ' + val('app-region'),
+      'Email : ' + val('app-email'), 'Téléphone : ' + (val('app-phone') || 'non renseigné'),
+      '', 'Je souhaite adhérer à l\'Association K9RCNR pour soutenir sa cause. Merci de m\'adresser les modalités d\'adhésion.',
+      '', val('app-message'), '',
+      'J\'accepte le traitement confidentiel de ces informations conformément au RGPD.'
     ]);
     feedback(fb, true, mailNote);
   });
@@ -203,20 +203,20 @@
       '<h4>Directeur de la publication</h4><p>Le Président de l\'Association K9RCNR, en sa qualité de représentant légal.</p>' +
       '<h4>Hébergement</h4><p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>' +
       '<h4>Propriété intellectuelle</h4><p>Le logo, l\'emblème, les textes et la carte de membre K9RCNR sont la propriété exclusive de l\'association. Toute reproduction sans autorisation écrite est interdite.</p>' +
-      '<h4>Responsabilité</h4><p>Les informations publiées sont fournies à titre indicatif. L\'association n\'intervient qu\'après déclaration officielle de disparition et en coordination avec les autorités. En cas d\'urgence, composez le 17 ou le 112.</p>'],
+      '<h4>Responsabilité</h4><p>Les informations publiées sont fournies à titre indicatif. L\'association intervient sur mandat des forces de l\'ordre, à la demande des familles, ou de sa propre initiative sur des cas non résolus sélectionnés, toujours après déclaration officielle de disparition et dans le respect des prérogatives des autorités. En cas d\'urgence, composez le 17 ou le 112.</p>'],
     charte: ['Charte Déontologique',
-      '<p>Chaque membre actif de l\'Association K9RCNR s\'engage, par la signature de la présente charte, à respecter les principes suivants :</p><ul>' +
+      '<p>Chaque membre de l\'équipe de l\'Association K9RCNR s\'engage, par la signature de la présente charte, à respecter les principes suivants :</p><ul>' +
       '<li><strong>Gratuité absolue</strong> : aucune contrepartie financière n\'est jamais demandée aux familles.</li>' +
-      '<li><strong>Subordination aux autorités</strong> : intervention uniquement après déclaration officielle de disparition, en coordination avec la Gendarmerie, la Police ou l\'autorité judiciaire, et dans le respect des prérogatives des OPJ.</li>' +
+      '<li><strong>Respect des autorités</strong> : intervention sur mandat des forces de l\'ordre, à la demande des familles, ou de notre propre initiative sur des cas non résolus sélectionnés. Dans tous les cas, la disparition a été officiellement déclarée, les prérogatives des OPJ sont respectées et toute découverte est signalée immédiatement aux services d\'enquête.</li>' +
       '<li><strong>Préservation des indices</strong> : aucune manipulation sur une zone d\'indication ; marquage GPS, sécurisation à distance et alerte immédiate des enquêteurs.</li>' +
       '<li><strong>Secret et discrétion</strong> : respect du secret de l\'enquête, aucune communication publique (presse, réseaux sociaux) sur une mission sans accord des autorités et de la famille.</li>' +
       '<li><strong>Dignité et respect</strong> des personnes disparues, de leurs proches et des défunts.</li>' +
       '<li><strong>Bien-être animal</strong> : entraînement raisonné, suivi vétérinaire strict, aucun engagement d\'un chien fatigué ou blessé.</li>' +
-      '<li><strong>Sécurité des équipes</strong> : respect des consignes du chef de mission, port des équipements de protection, formation au secourisme.</li>' +
+      '<li><strong>Sécurité de l\'équipe</strong> : respect des consignes du chef de mission, port des équipements de protection, formation au secourisme.</li>' +
       '<li><strong>Usage de la carte de membre</strong> : strictement personnel, restituée en cas de départ ; elle ne confère aucune prérogative de puissance publique.</li></ul>'],
     rgpd: ['Confidentialité & RGPD',
       '<h4>Données collectées</h4><p>Ce site ne dépose aucun cookie publicitaire ni traceur et n\'enregistre aucune donnée sur un serveur. Les formulaires préparent un e-mail dans votre propre messagerie : les informations ne sont transmises à l\'association que lorsque vous envoyez ce message.</p>' +
-      '<h4>Finalités</h4><p>Traitement des demandes d\'appui des familles, liaison avec les autorités, gestion des candidatures, des dons (émission des reçus fiscaux) et des partenariats de mécénat.</p>' +
+      '<h4>Finalités</h4><p>Traitement des demandes d\'appui des familles, liaison avec les autorités, gestion des adhésions, des dons (émission des reçus fiscaux) et des partenariats de mécénat.</p>' +
       '<h4>Conservation</h4><p>Les données sont conservées pendant la durée nécessaire au traitement de la demande, puis selon les obligations légales (notamment comptables et fiscales pour les dons).</p>' +
       '<h4>Vos droits</h4><p>Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d\'un droit d\'accès, de rectification, d\'effacement, de limitation et d\'opposition. Écrivez à <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>. Vous pouvez également saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>).</p>' +
       '<p class="text-xs text-slate-500">Les données transmises ne sont jamais cédées ni vendues à des tiers. Elles peuvent être communiquées aux services d\'enquête uniquement dans le cadre d\'une procédure officielle.</p>']
